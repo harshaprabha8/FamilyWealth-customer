@@ -1,35 +1,47 @@
 package org.demo.familywealth.service;
 
 import org.demo.familywealth.dto.request.AddFamilyMemberRequest;
+import org.demo.familywealth.dto.request.DeleteFamilyMemberRequest;
 import org.demo.familywealth.dto.request.UpdateFamilyMemberRequest;
 import org.demo.familywealth.dto.response.ApiResponse;
+import org.demo.familywealth.entity.DeletedFamilyMember;
 import org.demo.familywealth.entity.User;
 
 import java.util.List;
 
 public interface FamilyMemberService {
 
-    // ADD FAMILY MEMBER
+    // Add Family Member
     ApiResponse addFamilyMember(
             String familyAccountNumber,
             AddFamilyMemberRequest request
     );
 
-    // GET ALL FAMILY MEMBERS
+
+    // Get Active Family Members
     List<User> getFamilyMembers(
             String familyAccountNumber
     );
 
-    // UPDATE FAMILY MEMBER
+
+    // Update Family Member
     ApiResponse updateFamilyMember(
             String familyAccountNumber,
-            String memberId,
+            String id,
             UpdateFamilyMemberRequest request
     );
 
-    // DELETE FAMILY MEMBER
+
+    // Delete / Archive Family Member
     ApiResponse deleteFamilyMember(
-            String familyAccountNumber,
-            String memberId
+            String id,
+            DeleteFamilyMemberRequest request
     );
+
+
+    // Get Archived Family Members
+    List<DeletedFamilyMember> getDeletedFamilyMembers(
+            String familyAccountNumber
+    );
+
 }

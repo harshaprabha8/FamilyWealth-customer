@@ -4,8 +4,10 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 import org.demo.familywealth.dto.request.AddFamilyMemberRequest;
+import org.demo.familywealth.dto.request.DeleteFamilyMemberRequest;
 import org.demo.familywealth.dto.request.UpdateFamilyMemberRequest;
 import org.demo.familywealth.dto.response.ApiResponse;
+import org.demo.familywealth.entity.DeletedFamilyMember;
 import org.demo.familywealth.entity.User;
 import org.demo.familywealth.service.FamilyMemberService;
 
@@ -23,9 +25,9 @@ public class FamilyMemberController {
     private final FamilyMemberService familyMemberService;
 
 
-    // ============================================================
+    // =====================================================
     // ADD FAMILY MEMBER
-    // ============================================================
+    // =====================================================
 
     @PostMapping("/{familyAccountNumber}")
     public ResponseEntity<ApiResponse> addFamilyMember(
@@ -42,9 +44,9 @@ public class FamilyMemberController {
     }
 
 
-    // ============================================================
-    // GET ALL FAMILY MEMBERS
-    // ============================================================
+    // =====================================================
+    // GET ACTIVE FAMILY MEMBERS
+    // =====================================================
 
     @GetMapping("/{familyAccountNumber}")
     public ResponseEntity<List<User>> getFamilyMembers(
@@ -59,20 +61,20 @@ public class FamilyMemberController {
     }
 
 
-    // ============================================================
+    // =====================================================
     // UPDATE FAMILY MEMBER
-    // ============================================================
+    // =====================================================
 
-    @PutMapping("/{familyAccountNumber}/{memberId}")
+    @PutMapping("/{familyAccountNumber}/{id}")
     public ResponseEntity<ApiResponse> updateFamilyMember(
             @PathVariable String familyAccountNumber,
-            @PathVariable String memberId,
+            @PathVariable String id,
             @Valid @RequestBody UpdateFamilyMemberRequest request) {
 
         ApiResponse response =
                 familyMemberService.updateFamilyMember(
                         familyAccountNumber,
-                        memberId,
+                        id,
                         request
                 );
 
@@ -80,21 +82,40 @@ public class FamilyMemberController {
     }
 
 
-    // ============================================================
-    // DELETE FAMILY MEMBER
-    // ============================================================
+    // =====================================================
+    // GET ARCHIVED FAMILY MEMBERS
+    // =====================================================
 
-    @DeleteMapping("/{familyAccountNumber}/{memberId}")
+    @GetMapping("/deleted/{familyAccountNumber}")
+    public ResponseEntity<List<DeletedFamilyMember>>
+    getDeletedFamilyMembers(
+            @PathVariable String familyAccountNumber) {
+
+        List<DeletedFamilyMember> members =
+                familyMemberService.getDeletedFamilyMembers(
+                        familyAccountNumber
+                );
+
+        return ResponseEntity.ok(members);
+    }
+
+
+    // =====================================================
+    // DELETE / ARCHIVE FAMILY MEMBER
+    // =====================================================
+
+    @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse> deleteFamilyMember(
-            @PathVariable String familyAccountNumber,
-            @PathVariable String memberId) {
+            @PathVariable String id,
+            @Valid @RequestBody DeleteFamilyMemberRequest request) {
 
         ApiResponse response =
                 familyMemberService.deleteFamilyMember(
-                        familyAccountNumber,
-                        memberId
+                        id,
+                        request
                 );
 
         return ResponseEntity.ok(response);
     }
+
 }

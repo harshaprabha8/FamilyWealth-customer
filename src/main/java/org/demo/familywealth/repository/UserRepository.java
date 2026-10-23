@@ -16,6 +16,10 @@ public interface UserRepository
             String familyAccountNumber,
             String role);
 
+    // Used for normal family account login
+    Optional<User> findByFamilyAccountNumber(
+            String familyAccountNumber);
+
     boolean existsByEmail(String email);
 
     boolean existsByFamilyAccountNumber(
